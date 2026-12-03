@@ -1,7 +1,7 @@
-# PRD: Tasbih Digital v1.0
+# PRD: Tasbih Digital v1.1
 
-Status: Draft
-Tanggal: 2 Desember 2026
+Status: Final (pertanyaan terbuka sudah dijawab)
+Tanggal: 3 Desember 2026
 
 ## 1. Ringkasan
 Web tasbih digital mobile-first untuk menghitung dzikir. Tampilannya meniru tasbih counter fisik (tombol besar, layar angka), dipakai sambil tidak melihat layar. Tanpa login, data tersimpan di perangkat.
@@ -36,8 +36,8 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 | F3 | Minus | Tombol pojok kanan atas → angka −1, tidak pernah di bawah 0 |
 | F4 | Target | Pilihan 33 / 99 / 100 / ∞ / custom (bilangan bulat ≥ 1) |
 | F5 | Selesai putaran | Angka = target → counter berhenti, alarm bunyi + getar; muncul pilihan "Lanjut putaran" / "Reset". Lanjut: angka 0, putaran +1 |
-| F6 | Ganti dzikir | Daftar dzikir bawaan (Subhanallah, Alhamdulillah, Allahu Akbar, dll); progres tiap dzikir tersimpan sendiri |
-| F7 | Getar / suara | Tiap tap memberi umpan balik; bisa di-on/off di pengaturan |
+| F6 | Ganti dzikir | 3 dzikir bawaan (Subhanallah, Alhamdulillah, Allahu Akbar) + user bisa tambah dzikir sendiri (nama bebas, bisa dihapus); progres tiap dzikir tersimpan sendiri |
+| F7 | Getar / suara | Tiap tap memberi umpan balik; bisa di-on/off di pengaturan. Alarm selesai putaran memakai 1 bunyi bawaan (file audio statis di proyek) |
 | F8 | Simpan progres | Tutup tab / refresh → dzikir, angka, target, putaran, dan pengaturan tetap |
 
 ### Should Have
@@ -52,6 +52,7 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 | F11 | Riwayat harian + streak | Ala Tapsle; total tap per hari |
 | F12 | Dzikir pagi/petang atau Al-Matsurat | Bukan prioritas |
 | F13 | Doa harian | Bukan prioritas |
+| F14 | Pilihan nada alarm | 2-3 nada, pilihan disimpan di perangkat |
 
 ## 6. Aturan Khusus
 - Target ∞: tidak pernah berhenti, tidak ada alarm.
@@ -80,7 +81,8 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 - Data hanya di perangkat, tidak dikirim ke mana pun.
 
 ## 10. Data
-Disimpan di localStorage: dzikir aktif, per dzikir (angka, target, putaran), pengaturan getar/suara.
+Disimpan di localStorage: dzikir aktif, daftar dzikir custom buatan user, per dzikir (angka, target, putaran), pengaturan getar/suara.
+File alarm berupa file audio statis di folder proyek (`public/sounds`), bukan di database.
 
 ## 11. Risiko
 | Risiko | Dampak | Penanganan |
@@ -102,7 +104,7 @@ Disimpan di localStorage: dzikir aktif, per dzikir (angka, target, putaran), pen
 - Minggu 3: getar/suara, wake lock, responsif, PWA, deploy
 - Minggu 4: riwayat/streak, lalu dzikir pagi-petang/doa jika sempat
 
-## 14. Pertanyaan Terbuka
-- Daftar dzikir bawaan: cukup 3 (Subhanallah, Alhamdulillah, Allahu Akbar) atau lebih?
-- Boleh tambah dzikir sendiri (custom nama)?
-- Suara alarm: bunyi bawaan sederhana atau pilih nada?
+## 14. Keputusan (dulu pertanyaan terbuka)
+- Dzikir bawaan: 3 saja (Subhanallah, Alhamdulillah, Allahu Akbar).
+- Dzikir lain: user tambah sendiri, nama bebas.
+- Alarm: 1 bunyi bawaan di v1; pilihan nada ditunda ke Could Have (F14).
