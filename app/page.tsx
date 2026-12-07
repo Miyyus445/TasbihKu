@@ -1,47 +1,81 @@
 import TasbihDevice from "@/components/TasbihDevice";
 
+const targets = ["33", "99", "100", "∞", "Custom"];
+
 export default function Home() {
   return (
-    <main className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-slate-50 px-5">
-      <button
-        type="button"
-        aria-label="Reset"
-        className="corner-button touch-manipulation absolute top-5 left-5 flex h-12 w-12 items-center justify-center rounded-full text-slate-700"
-      >
+    <main className="flex min-h-dvh w-full flex-col items-center px-4 pt-5 pb-8">
+      <h1 className="font-title text-[19px] font-extrabold tracking-[-0.02em] text-[#1557d6]">
+        TasbihKu
+      </h1>
+
+      <div className="mt-5 flex h-[36px] w-[136px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
+        <span className="text-[13px] font-semibold text-slate-800">Subhanallah</span>
         <svg
-          viewBox="0 0 24 24"
+          viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-6 w-6"
+          className="h-[11px] w-[11px] text-slate-500"
           aria-hidden="true"
         >
-          <path d="M3 12a9 9 0 1 0 3-6.7" />
-          <path d="M3 4v5h5" />
+          <path d="m4 6 4 4 4-4" />
         </svg>
-      </button>
-
-      <button
-        type="button"
-        aria-label="Minus"
-        className="corner-button touch-manipulation absolute top-5 right-5 flex h-12 w-12 items-center justify-center rounded-full text-slate-700"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          className="h-6 w-6"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14" />
-        </svg>
-      </button>
+      </div>
 
       <TasbihDevice />
+
+      <div className="mt-9 flex w-full max-w-[343px] items-center justify-between gap-1.5">
+        {targets.map((target) => (
+          <span
+            key={target}
+            className={
+              target === "33"
+                ? "flex h-[34px] min-w-[62px] items-center justify-center rounded-full bg-[#1557d6] px-3 text-[13px] font-semibold text-white shadow-sm"
+                : "flex h-[34px] items-center justify-center rounded-full border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-700 shadow-[0_1px_3px_rgba(30,58,138,0.08)]"
+            }
+          >
+            {target}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-5 flex w-full max-w-[343px] gap-3">
+        <div className="flex h-[40px] flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            className="h-[15px] w-[15px] text-[#1557d6]"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          Dzikir
+        </div>
+        <div className="flex h-[40px] flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-[15px] w-[15px] text-[#1557d6]"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
+          </svg>
+          Pengaturan
+        </div>
+      </div>
     </main>
   );
 }

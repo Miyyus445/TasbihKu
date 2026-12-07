@@ -1,5 +1,24 @@
 import type { Metadata } from "next";
+import { Orbitron, Red_Hat_Display, Commissioner } from "next/font/google";
 import "./globals.css";
+
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-orbitron",
+});
+
+const redHatDisplay = Red_Hat_Display({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-red-hat-display",
+});
+
+const commissioner = Commissioner({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-commissioner",
+});
 
 export const metadata: Metadata = {
   title: "TasbihKu",
@@ -8,8 +27,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id">
-      <body>{children}</body>
+    <html
+      lang="id"
+      className={`${orbitron.variable} ${redHatDisplay.variable} ${commissioner.variable}`}
+    >
+      <body className="font-ui antialiased">{children}</body>
     </html>
   );
 }
