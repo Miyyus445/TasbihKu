@@ -1,4 +1,4 @@
-# PRD: Tasbih Digital v1.1
+# PRD: Tasbih Digital v1.2
 
 Status: Final (pertanyaan terbuka sudah dijawab)
 Tanggal: 3 Desember 2026
@@ -32,8 +32,8 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 | ID | Fitur | Kriteria diterima |
 |----|-------|-------------------|
 | F1 | Tap counter | Tap tombol besar → angka +1 seketika, tanpa delay, tanpa zoom saat tap cepat |
-| F2 | Reset | Tombol pojok kiri atas → angka kembali 0 (dengan konfirmasi singkat bila angka > 0) |
-| F3 | Minus | Tombol pojok kanan atas → angka −1, tidak pernah di bawah 0 |
+| F2 | Reset | Tombol RESET di badan tasbih (sisi kanan, sejajar tepi layar LCD) → angka kembali 0, dengan konfirmasi singkat bila angka > 0 |
+| F3 | Kurang (minus) | Tombol KURANG di badan tasbih (sisi kiri, cerminan tombol RESET) → angka −1, tidak pernah di bawah 0 |
 | F4 | Target | Pilihan 33 / 99 / 100 / ∞ / custom (bilangan bulat ≥ 1) |
 | F5 | Selesai putaran | Angka = target → counter berhenti, alarm bunyi + getar; muncul pilihan "Lanjut putaran" / "Reset". Lanjut: angka 0, putaran +1 |
 | F6 | Ganti dzikir | 3 dzikir bawaan (Subhanallah, Alhamdulillah, Allahu Akbar) + user bisa tambah dzikir sendiri (nama bebas, bisa dihapus); progres tiap dzikir tersimpan sendiri |
@@ -69,7 +69,8 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 
 ## 8. Acuan Tampilan
 - Visual utama: tasbih counter fisik biru (layar angka, tombol bulat besar).
-- Reset dan Minus di pojok atas (acuan tasbihdigital.com).
+- Kurang (kiri) dan Reset (kanan) berupa dua tombol kecil simetris di badan tasbih. Tidak ada tombol di pojok layar.
+- Desain final dibuat di Google Stitch (disimpan di `docs/design/`): layar utama, panel selesai putaran, target custom, daftar dzikir, pengaturan, konfirmasi reset.
 - Target dan putaran selesai (acuan Dzikir App dan Tapsle).
 - Mobile-first, lebar acuan 375px; di desktop tampil di tengah.
 

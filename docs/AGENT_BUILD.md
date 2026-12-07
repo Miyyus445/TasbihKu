@@ -13,7 +13,7 @@ Acuan fitur lengkap: `docs/PRD-TasbihKu.md`. File ini hanya mengatur CARA memban
 - Entitas data utama: Dzikir (nama, angka, target, putaran), Pengaturan (getar, suara)
 - Sumber data eksternal: tidak ada
 - Backend / database / login: TIDAK ADA di project ini
-- Fase yang dikerjakan SEKARANG: Fase 0
+- Fase yang dikerjakan SEKARANG: Fase 1 (diulang mengikuti desain final di `docs/design/`)
 
 ## 1. ATURAN KERAS
 1. Kerjakan hanya fase yang tertulis di "Fase yang dikerjakan SEKARANG". Jangan menyentuh fase lain.
@@ -24,12 +24,15 @@ Acuan fitur lengkap: `docs/PRD-TasbihKu.md`. File ini hanya mengatur CARA memban
 6. Kalau perintah cek gagal 2 kali berturut-turut: BERHENTI. Tulis apa yang dicoba, error lengkap, dan lapisan yang dicurigai (Logic / Storage / Browser API / Deploy). Tunggu arahan manusia.
 7. Penjelasan singkat. Maksimal 5 baris di luar kode.
 8. Jangan menulis teks Arab dari ingatan. Teks Arab hanya dari input manusia.
+9. Acuan visual ada di `docs/design/` (gambar + kode HTML dari Stitch + sistem desain). Kode HTML Stitch hanya untuk DIBACA sebagai acuan, jangan disalin mentah. Dilarang memakai Tailwind CDN, `<script>` demo, atau `<link>` Google Fonts/Material Symbols.
 
 ## 2. STACK (dikunci)
 - Next.js (App Router) + TypeScript
 - Tailwind CSS
 - State: React hooks (tanpa library state tambahan)
 - Penyimpanan: localStorage
+- Font: Orbitron (angka LCD), Red Hat Display (judul), Commissioner (teks UI), lewat `next/font/google` (bawaan Next.js, bukan library tambahan)
+- Ikon: SVG inline buatan sendiri, tanpa library ikon
 - Package manager: npm
 - Deploy: Vercel
 - Tidak dipakai: Prisma, PostgreSQL/Neon, Nest.js, Turborepo, Bun, Docker, library audio, library animasi
@@ -46,6 +49,9 @@ components/
   TargetPicker.tsx
   DzikirPicker.tsx
   SettingsPanel.tsx
+  BottomSheet.tsx
+  CompletePanel.tsx
+  ConfirmDialog.tsx
 hooks/
   useTasbih.ts
   useFeedback.ts         (getar + suara)
@@ -84,8 +90,8 @@ Disimpan di localStorage dengan satu key: `tasbih-state`.
 - Tap: count +1. Kalau `count === target` → status "selesai", tap tidak menambah angka.
 - Selesai: tampilkan pilihan "Lanjut putaran" (count = 0, rounds +1) dan "Reset" (count = 0).
 - Minus: count -1, tidak pernah di bawah 0.
-- Reset (pojok kiri atas): count = 0. Kalau count > 0, minta konfirmasi singkat.
-- Minus (pojok kanan atas).
+- Reset (tombol RESET di badan tasbih, sisi kanan bawah layar LCD): count = 0. Kalau count > 0, tampilkan konfirmasi singkat.
+- Kurang (tombol KURANG di badan tasbih, sisi kiri bawah layar LCD): count -1.
 - Target ∞ (`null`): tidak pernah selesai, tidak ada alarm.
 - Ganti target saat berjalan: count tidak direset.
 - Custom target: bilangan bulat 1 sampai 10.000.
@@ -116,21 +122,26 @@ CEK:
 
 ### Fase 1: UI tasbih statis
 Kerjakan:
-- Tampilan tasbih counter ala foto referensi (badan biru, layar angka, tombol bulat besar)
-- Tombol Reset (kiri atas) dan Minus (kanan atas) tampil, belum berfungsi
-- Angka masih statis
+- Acuan: `docs/design/` (gambar layar utama; kode HTML Stitch hanya dibaca)
+- Header: judul "TasbihKu" di tengah, tanpa tombol di pojok
+- Chip dzikir aktif ("Subhanallah" + panah), belum berfungsi
+- Badan tasbih: strap vertikal kaca buram (atas dan bawah, ada lubang), pelat "tasbih counter" dan badge "Putaran 2" menyatu dengan badan, layar LCD (angka gaya 7-segmen, "/ 33" di bawah angka), tombol KURANG (kiri) dan RESET (kanan) sejajar dengan tepi layar LCD, tombol tap perak besar, label "COUNT" hanya di bawah tombol tap
+- Baris target: 33, 99, 100, ∞, Custom (33 terpilih)
+- Bar bawah: tombol "Dzikir" dan "Pengaturan"
+- Semua statis: angka tetap, belum ada state, belum ada klik
 - Jangan menambah logika apa pun
 
 CEK:
-- Tampilan terlihat benar di lebar 375px
+- Tampilan terlihat benar di lebar 375px dan cocok dengan gambar layar utama di `docs/design/`
 - `npm run build` sukses
 
 ### Fase 2: Logic counter
 Kerjakan:
 - `hooks/useTasbih.ts` dan `types/tasbih.ts`
 - Tap, reset, minus sesuai bagian 5
-- `TargetPicker`: 33 / 99 / 100 / ∞ / custom
-- Status selesai + pilihan "Lanjut putaran" / "Reset" (belum ada suara)
+- `TargetPicker`: 33 / 99 / 100 / ∞ / Custom (Custom membuka `BottomSheet` berisi input angka + Simpan/Batal)
+- Status selesai: tampilkan `CompletePanel` ("Putaran selesai", tombol "Lanjut putaran" dan "Reset"); LCD berubah hijau keemasan (belum ada suara)
+- `ConfirmDialog` "Reset hitungan?" (Batal / Reset) saat tombol RESET ditekan dan count > 0
 - Satu dzikir dulu (belum ada ganti dzikir)
 
 CEK:
@@ -142,7 +153,7 @@ CEK:
 
 ### Fase 3: Ganti dzikir + simpan progres
 Kerjakan:
-- `lib/dzikir-default.ts` (3 bawaan), `DzikirPicker`
+- `lib/dzikir-default.ts` (3 bawaan), `DzikirPicker` (`BottomSheet` berisi daftar dzikir: bawaan berlabel "Bawaan", dzikir buatan user punya tombol hapus, tombol "Tambah dzikir")
 - Tambah dan hapus dzikir custom sesuai bagian 5
 - `lib/storage.ts`: simpan dan baca `tasbih-state`
 - Progres tiap dzikir terpisah
@@ -156,7 +167,7 @@ CEK:
 ### Fase 4: Getar, suara, layar menyala
 Kerjakan:
 - `hooks/useFeedback.ts`: getar dan suara tiap tap; alarm + getar pola panjang saat selesai putaran
-- `SettingsPanel`: switch getar dan suara (tersimpan di state)
+- `SettingsPanel` (`BottomSheet` berisi switch Getar dan Suara, tersimpan di state)
 - `hooks/useWakeLock.ts`
 - File alarm di `public/sounds/` (file disediakan manusia, jangan membuat sendiri)
 
