@@ -58,7 +58,7 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 - Target ∞: tidak pernah berhenti, tidak ada alarm.
 - Ganti target saat berjalan: angka tidak direset.
 - Saat selesai putaran, tap tidak menambah angka sampai user memilih aksi.
-- Custom target dibatasi wajar (mis. maksimal 10.000).
+- Custom target dibatasi wajar (mis. maksimal 9.999).
 
 ## 7. Alur Pengguna
 1. Buka web → lanjut dari progres terakhir.
