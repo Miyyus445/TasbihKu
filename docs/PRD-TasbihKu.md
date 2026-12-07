@@ -59,6 +59,7 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 - Ganti target saat berjalan: angka tidak direset.
 - Saat selesai putaran, tap tidak menambah angka sampai user memilih aksi.
 - Custom target dibatasi wajar (mis. maksimal 9.999).
+- Hapus dzikir custom wajib lewat ConfirmDialog.
 
 ## 7. Alur Pengguna
 1. Buka web → lanjut dari progres terakhir.

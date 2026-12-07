@@ -3,14 +3,31 @@
 import { useState } from "react";
 import TasbihDevice from "@/components/TasbihDevice";
 import TargetPicker from "@/components/TargetPicker";
+import DzikirPicker from "@/components/DzikirPicker";
 import CompletePanel from "@/components/CompletePanel";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import useTasbih from "@/hooks/useTasbih";
 
 export default function Home() {
-  const { name, count, target, rounds, done, tap, minus, reset, nextRound, changeTarget } =
-    useTasbih();
+  const {
+    name,
+    count,
+    target,
+    rounds,
+    done,
+    dzikirs,
+    activeDzikirId,
+    tap,
+    minus,
+    reset,
+    nextRound,
+    changeTarget,
+    selectDzikir,
+    addDzikir,
+    removeDzikir,
+  } = useTasbih();
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   const handleReset = () => {
     if (count > 0) setConfirmOpen(true);
@@ -28,7 +45,11 @@ export default function Home() {
         TasbihKu
       </h1>
 
-      <div className="mt-5 flex h-[36px] w-[136px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
+      <button
+        type="button"
+        onClick={() => setPickerOpen(true)}
+        className="mt-5 flex h-[36px] w-[136px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
+      >
         <span className="text-[13px] font-semibold text-slate-800">{name}</span>
         <svg
           viewBox="0 0 16 16"
@@ -42,7 +63,7 @@ export default function Home() {
         >
           <path d="m4 6 4 4 4-4" />
         </svg>
-      </div>
+      </button>
 
       <TasbihDevice
         count={count}
@@ -100,11 +121,21 @@ export default function Home() {
         </div>
       </div>
 
+      <DzikirPicker
+        open={pickerOpen}
+        dzikirs={dzikirs}
+        activeId={activeDzikirId}
+        onSelect={selectDzikir}
+        onAdd={addDzikir}
+        onRemove={removeDzikir}
+        onClose={() => setPickerOpen(false)}
+      />
+
       <ConfirmDialog
         open={confirmOpen}
-        dzikirName={name}
-        count={count}
-        target={target}
+        title="Reset hitungan?"
+        message={`Hitungan ${name} saat ini (${count} / ${target ?? "∞"}) akan direset kembali ke 0.`}
+        confirmLabel="Reset"
         onCancel={() => setConfirmOpen(false)}
         onConfirm={confirmReset}
       />

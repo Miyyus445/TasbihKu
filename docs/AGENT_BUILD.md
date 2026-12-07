@@ -13,7 +13,7 @@ Acuan fitur lengkap: `docs/PRD-TasbihKu.md`. File ini hanya mengatur CARA memban
 - Entitas data utama: Dzikir (nama, angka, target, putaran), Pengaturan (getar, suara)
 - Sumber data eksternal: tidak ada
 - Backend / database / login: TIDAK ADA di project ini
-- Fase yang dikerjakan SEKARANG: Fase 2
+- Fase yang dikerjakan SEKARANG: Fase 3
 
 ## 1. ATURAN KERAS
 1. Kerjakan hanya fase yang tertulis di "Fase yang dikerjakan SEKARANG". Jangan menyentuh fase lain.
@@ -97,6 +97,7 @@ Disimpan di localStorage dengan satu key: `tasbih-state`.
 - Custom target: bilangan bulat 1 sampai 9.999.
 - Dzikir bawaan (3: Subhanallah, Alhamdulillah, Allahu Akbar) tidak bisa dihapus. Dzikir custom bisa dihapus.
 - Nama dzikir custom: tidak boleh kosong, maksimal 40 karakter.
+- Hapus dzikir custom wajib lewat ConfirmDialog.
 
 ## 6. CATATAN TEKNIS
 - localStorage hanya boleh diakses di client component. Baca setelah mount supaya tidak error hydration.

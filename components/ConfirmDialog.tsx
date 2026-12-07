@@ -1,17 +1,17 @@
 type ConfirmDialogProps = {
   open: boolean;
-  dzikirName: string;
-  count: number;
-  target: number | null;
+  title: string;
+  message: string;
+  confirmLabel: string;
   onCancel: () => void;
   onConfirm: () => void;
 };
 
 export default function ConfirmDialog({
   open,
-  dzikirName,
-  count,
-  target,
+  title,
+  message,
+  confirmLabel,
   onCancel,
   onConfirm,
 }: ConfirmDialogProps) {
@@ -19,13 +19,13 @@ export default function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 px-4"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/45 px-4"
       onClick={onCancel}
     >
       <div
         role="alertdialog"
         aria-modal="true"
-        aria-labelledby="confirm-reset-title"
+        aria-labelledby="confirm-dialog-title"
         className="w-full max-w-[303px] rounded-2xl bg-white px-5 pt-6 pb-5 text-center shadow-[0_18px_50px_rgba(15,23,42,0.28)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -48,14 +48,13 @@ export default function ConfirmDialog({
         </span>
 
         <h2
-          id="confirm-reset-title"
+          id="confirm-dialog-title"
           className="font-title text-[16px] font-bold text-slate-900"
         >
-          Reset hitungan?
+          {title}
         </h2>
         <p className="mt-1.5 text-[13px] leading-[1.45] text-slate-500">
-          Hitungan {dzikirName} saat ini ({count} / {target ?? "∞"}) akan
-          direset kembali ke 0.
+          {message}
         </p>
 
         <div className="mt-5 flex gap-3">
@@ -71,7 +70,7 @@ export default function ConfirmDialog({
             onClick={onConfirm}
             className="h-10 flex-1 rounded-full bg-[#e5484d] text-[14px] font-semibold text-white shadow-[0_2px_6px_rgba(229,72,77,0.3)]"
           >
-            Reset
+            {confirmLabel}
           </button>
         </div>
       </div>
