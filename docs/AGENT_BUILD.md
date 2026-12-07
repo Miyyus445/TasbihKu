@@ -13,7 +13,7 @@ Acuan fitur lengkap: `docs/PRD-TasbihKu.md`. File ini hanya mengatur CARA memban
 - Entitas data utama: Dzikir (nama, angka, target, putaran), Pengaturan (getar, suara)
 - Sumber data eksternal: tidak ada
 - Backend / database / login: TIDAK ADA di project ini
-- Fase yang dikerjakan SEKARANG: Fase 1 (diulang mengikuti desain final di `docs/design/`)
+- Fase yang dikerjakan SEKARANG: Fase 2
 
 ## 1. ATURAN KERAS
 1. Kerjakan hanya fase yang tertulis di "Fase yang dikerjakan SEKARANG". Jangan menyentuh fase lain.
@@ -94,7 +94,7 @@ Disimpan di localStorage dengan satu key: `tasbih-state`.
 - Kurang (tombol KURANG di badan tasbih, sisi kiri bawah layar LCD): count -1.
 - Target ∞ (`null`): tidak pernah selesai, tidak ada alarm.
 - Ganti target saat berjalan: count tidak direset.
-- Custom target: bilangan bulat 1 sampai 10.000.
+- Custom target: bilangan bulat 1 sampai 9.999.
 - Dzikir bawaan (3: Subhanallah, Alhamdulillah, Allahu Akbar) tidak bisa dihapus. Dzikir custom bisa dihapus.
 - Nama dzikir custom: tidak boleh kosong, maksimal 40 karakter.
 

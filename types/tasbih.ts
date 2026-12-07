@@ -1,0 +1,14 @@
+export type Dzikir = {
+  id: string;
+  name: string;
+  isDefault: boolean;
+  count: number;
+  target: number | null; // null = ∞
+  rounds: number;
+};
+
+export type TasbihState = {
+  activeDzikirId: string;
+  dzikirs: Dzikir[];
+  settings: { vibrate: boolean; sound: boolean };
+};

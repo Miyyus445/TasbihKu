@@ -1,8 +1,27 @@
-import TasbihDevice from "@/components/TasbihDevice";
+"use client";
 
-const targets = ["33", "99", "100", "∞", "Custom"];
+import { useState } from "react";
+import TasbihDevice from "@/components/TasbihDevice";
+import TargetPicker from "@/components/TargetPicker";
+import CompletePanel from "@/components/CompletePanel";
+import ConfirmDialog from "@/components/ConfirmDialog";
+import useTasbih from "@/hooks/useTasbih";
 
 export default function Home() {
+  const { name, count, target, rounds, done, tap, minus, reset, nextRound, changeTarget } =
+    useTasbih();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const handleReset = () => {
+    if (count > 0) setConfirmOpen(true);
+    else reset();
+  };
+
+  const confirmReset = () => {
+    setConfirmOpen(false);
+    reset();
+  };
+
   return (
     <main className="flex min-h-dvh w-full flex-col items-center px-4 pt-5 pb-8">
       <h1 className="font-title text-[19px] font-extrabold tracking-[-0.02em] text-[#1557d6]">
@@ -10,7 +29,7 @@ export default function Home() {
       </h1>
 
       <div className="mt-5 flex h-[36px] w-[136px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
-        <span className="text-[13px] font-semibold text-slate-800">Subhanallah</span>
+        <span className="text-[13px] font-semibold text-slate-800">{name}</span>
         <svg
           viewBox="0 0 16 16"
           fill="none"
@@ -25,22 +44,26 @@ export default function Home() {
         </svg>
       </div>
 
-      <TasbihDevice />
+      <TasbihDevice
+        count={count}
+        target={target}
+        rounds={rounds}
+        done={done}
+        onTap={tap}
+        onMinus={minus}
+        onReset={handleReset}
+      />
 
-      <div className="mt-9 flex w-full max-w-[343px] items-center justify-between gap-1.5">
-        {targets.map((target) => (
-          <span
-            key={target}
-            className={
-              target === "33"
-                ? "flex h-[34px] min-w-[62px] items-center justify-center rounded-full bg-[#1557d6] px-3 text-[13px] font-semibold text-white shadow-sm"
-                : "flex h-[34px] items-center justify-center rounded-full border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-700 shadow-[0_1px_3px_rgba(30,58,138,0.08)]"
-            }
-          >
-            {target}
-          </span>
-        ))}
-      </div>
+      {done && target !== null ? (
+        <CompletePanel
+          dzikirName={name}
+          target={target}
+          onNext={nextRound}
+          onReset={reset}
+        />
+      ) : (
+        <TargetPicker target={target} onChange={changeTarget} />
+      )}
 
       <div className="mt-5 flex w-full max-w-[343px] gap-3">
         <div className="flex h-[40px] flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
@@ -71,11 +94,20 @@ export default function Home() {
             aria-hidden="true"
           >
             <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0 .34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
           </svg>
           Pengaturan
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        dzikirName={name}
+        count={count}
+        target={target}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={confirmReset}
+      />
     </main>
   );
 }
