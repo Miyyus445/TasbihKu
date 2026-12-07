@@ -97,6 +97,7 @@ Disimpan di localStorage dengan satu key: `tasbih-state`.
 - Custom target: bilangan bulat 1 sampai 9.999.
 - Dzikir bawaan (3: Subhanallah, Alhamdulillah, Allahu Akbar) tidak bisa dihapus. Dzikir custom bisa dihapus.
 - Nama dzikir custom: tidak boleh kosong, maksimal 40 karakter.
+- Hapus dzikir custom wajib lewat ConfirmDialog.
 
 ## 6. CATATAN TEKNIS
 - localStorage hanya boleh diakses di client component. Baca setelah mount supaya tidak error hydration.
