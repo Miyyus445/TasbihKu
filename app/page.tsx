@@ -6,7 +6,10 @@ import TargetPicker from "@/components/TargetPicker";
 import DzikirPicker from "@/components/DzikirPicker";
 import CompletePanel from "@/components/CompletePanel";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import SettingsPanel from "@/components/SettingsPanel";
 import useTasbih from "@/hooks/useTasbih";
+import useFeedback from "@/hooks/useFeedback";
+import useWakeLock from "@/hooks/useWakeLock";
 
 export default function Home() {
   const {
@@ -17,6 +20,7 @@ export default function Home() {
     done,
     dzikirs,
     activeDzikirId,
+    settings,
     tap,
     minus,
     reset,
@@ -25,9 +29,20 @@ export default function Home() {
     selectDzikir,
     addDzikir,
     removeDzikir,
+    toggleSetting,
   } = useTasbih();
+  const feedback = useFeedback(settings);
+  useWakeLock();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
+  const handleTap = () => {
+    if (done) return; // selesai: tap tidak menambah angka
+    tap();
+    feedback.tap();
+    if (target !== null && count + 1 >= target) feedback.complete();
+  };
 
   const handleReset = () => {
     if (count > 0) setConfirmOpen(true);
@@ -70,7 +85,7 @@ export default function Home() {
         target={target}
         rounds={rounds}
         done={done}
-        onTap={tap}
+        onTap={handleTap}
         onMinus={minus}
         onReset={handleReset}
       />
@@ -103,7 +118,11 @@ export default function Home() {
           </svg>
           Dzikir
         </div>
-        <div className="flex h-[40px] flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
+        <button
+          type="button"
+          onClick={() => setSettingsOpen(true)}
+          className="flex h-[40px] flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -118,7 +137,7 @@ export default function Home() {
             <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0 .34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
           </svg>
           Pengaturan
-        </div>
+        </button>
       </div>
 
       <DzikirPicker
@@ -129,6 +148,13 @@ export default function Home() {
         onAdd={addDzikir}
         onRemove={removeDzikir}
         onClose={() => setPickerOpen(false)}
+      />
+
+      <SettingsPanel
+        open={settingsOpen}
+        settings={settings}
+        onToggle={toggleSetting}
+        onClose={() => setSettingsOpen(false)}
       />
 
       <ConfirmDialog
