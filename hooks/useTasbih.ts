@@ -94,6 +94,12 @@ export default function useTasbih() {
       };
     });
 
+  const toggleSetting = (key: keyof TasbihState["settings"]) =>
+    setState((s) => ({
+      ...s,
+      settings: { ...s.settings, [key]: !s.settings[key] },
+    }));
+
   return {
     name: dzikir.name,
     count,
@@ -102,6 +108,7 @@ export default function useTasbih() {
     done,
     dzikirs: state.dzikirs,
     activeDzikirId: state.activeDzikirId,
+    settings: state.settings,
     tap,
     minus,
     reset,
@@ -110,5 +117,6 @@ export default function useTasbih() {
     selectDzikir,
     addDzikir,
     removeDzikir,
+    toggleSetting,
   };
 }
