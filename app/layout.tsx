@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Orbitron, Red_Hat_Display, Commissioner } from "next/font/google";
 import "./globals.css";
 
@@ -23,6 +23,16 @@ const commissioner = Commissioner({
 export const metadata: Metadata = {
   title: "TasbihKu",
   description: "Tasbih digital untuk menghitung dzikir",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-192.png",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#1557D6",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
