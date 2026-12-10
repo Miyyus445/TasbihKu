@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TasbihDevice from "@/components/TasbihDevice";
 import TargetPicker from "@/components/TargetPicker";
 import DzikirPicker from "@/components/DzikirPicker";
@@ -37,6 +37,13 @@ export default function Home() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
+  // SW hanya di production: `next dev` tidak boleh menyimpan aset ke cache.
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production") return;
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
+
   const handleTap = () => {
     if (done) return; // selesai: tap tidak menambah angka
     tap();
@@ -55,7 +62,7 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-dvh w-full flex-col items-center px-4 pt-5 pb-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-[420px] flex-col items-center px-4 pt-5 pb-8">
       <h1 className="font-title text-[19px] font-extrabold tracking-[-0.02em] text-[#1557d6]">
         TasbihKu
       </h1>
@@ -65,7 +72,9 @@ export default function Home() {
         onClick={() => setPickerOpen(true)}
         className="mt-5 flex h-[36px] w-[136px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
       >
-        <span className="text-[13px] font-semibold text-slate-800">{name}</span>
+        <span className="max-w-[117px] truncate text-[13px] font-semibold text-slate-800">
+          {name}
+        </span>
         <svg
           viewBox="0 0 16 16"
           fill="none"
