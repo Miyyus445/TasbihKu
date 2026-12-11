@@ -13,7 +13,7 @@ Acuan fitur lengkap: `docs/PRD-TasbihKu.md`. File ini hanya mengatur CARA memban
 - Entitas data utama: Dzikir (nama, angka, target, putaran), Pengaturan (getar, suara)
 - Sumber data eksternal: tidak ada
 - Backend / database / login: TIDAK ADA di project ini
-- Fase yang dikerjakan SEKARANG: Fase 6 (pilihan nada alarm)
+- Fase yang dikerjakan SEKARANG: Fase 6 (riwayat harian + streak)
 
 ## 1. ATURAN KERAS
 1. Kerjakan hanya fase yang tertulis di "Fase yang dikerjakan SEKARANG". Jangan menyentuh fase lain.
@@ -52,6 +52,7 @@ components/
   BottomSheet.tsx
   CompletePanel.tsx
   ConfirmDialog.tsx
+  HistorySheet.tsx
 hooks/
   useTasbih.ts
   useFeedback.ts         (getar + suara)
@@ -59,6 +60,7 @@ hooks/
 lib/
   storage.ts
   dzikir-default.ts
+  history.ts
 types/
   tasbih.ts
 public/
@@ -82,10 +84,12 @@ type TasbihState = {
   activeDzikirId: string
   dzikirs: Dzikir[]
   settings: { vibrate: boolean; sound: boolean; alarmTone: 'genta' | 'lonceng' | 'embun' }
+  history: Record<string, number>
 }
 ```
 Disimpan di localStorage dengan satu key: `tasbih-state`.
 `settings.alarmTone` default `'genta'`. State lama tanpa `alarmTone` dibaca sebagai `'genta'` (bukan error).
+`history`: kunci = tanggal lokal format `"YYYY-MM-DD"` (dibuat dari getFullYear/getMonth/getDate, bukan `toISOString()` karena UTC), nilai = total tap hari itu. State lama tanpa `history` dibaca sebagai `{}` (bukan error).
 
 ## 5. ATURAN LOGIKA (dikunci)
 - Tap: count +1. Kalau `count === target` → status "selesai", tap tidak menambah angka.
@@ -100,6 +104,9 @@ Disimpan di localStorage dengan satu key: `tasbih-state`.
 - Nama dzikir custom: tidak boleh kosong, maksimal 40 karakter.
 - Nada alarm: `settings.alarmTone` (`'genta'` | `'lonceng'` | `'embun'`, default `'genta'`), dipakai saat alarm selesai putaran. Dipilih di bagian "Nada alarm" pada SettingsPanel, tersimpan di localStorage. Saat switch Suara mati, bagian nada alarm tidak bisa diklik. Nada yang dipilih juga dibunyikan saat tombol play barisnya ditekan.
 - Hapus dzikir custom wajib lewat ConfirmDialog.
+- Riwayat harian: `history[tanggal lokal]` +1 hanya pada tap yang benar-benar menambah angka (tap yang tertahan karena target tercapai tidak dihitung); KURANG −1 hanya pada kurang yang benar-benar mengurangi angka (minimal 0; kalau jadi 0 kuncinya dihapus). RESET, "Lanjut putaran", dan ganti dzikir tidak mengubah riwayat.
+- Hari "aktif" = total hari itu lebih dari 0. Streak sekarang = jumlah hari aktif berturut-turut yang berakhir hari ini; kalau hari ini belum aktif tapi kemarin aktif, hitung dari kemarin (belum putus); selain itu 0. Streak terpanjang = rangkaian hari aktif berturut-turut terpanjang di seluruh riwayat. Keduanya dihitung dari `history`, tidak disimpan terpisah.
+- Tanggal dihitung ulang saat tap dan saat HistorySheet dibuka (hari berganti saat app terbuka).
 
 ## 6. CATATAN TEKNIS
 - localStorage hanya boleh diakses di client component. Baca setelah mount supaya tidak error hydration.
@@ -194,9 +201,17 @@ CEK:
 
 ### Fase 6: Opsional (hanya kalau diminta manusia)
 Pilih satu per siklus:
-- Riwayat harian + streak
+- Riwayat harian + streak ← sedang dikerjakan
 - Dzikir pagi/petang / Al-Matsurat / doa harian (teks Arab dari manusia)
-- Pilihan nada alarm ← sedang dikerjakan
+- Pilihan nada alarm ← selesai (sudah lolos CEK)
+
+CEK (riwayat harian + streak):
+- Bar bawah di layar utama berisi 3 tombol sama lebar: Dzikir, Riwayat (ikon grafik batang SVG inline), Pengaturan; tombol Riwayat membuka HistorySheet
+- HistorySheet: kartu Streak dan Terpanjang, kartu "Hari ini", grafik batang 7 hari terakhir yang BERAKHIR HARI INI dengan label hari asli (Sen, Sel, Rab, ...); batang hari ini biru royal, lainnya biru muda; angka total di atas batang; nilai 0 tetap tampil sebagai batang pendek; tanpa label "Sen - Min" di pojok kanan (cukup judul "7 hari terakhir"); tanpa library grafik (div/CSS)
+- Belum ada hari aktif sama sekali → kondisi kosong: "Belum ada riwayat. / Mulai dzikir hari ini."
+- Tap menambah riwayat hari ini +1; tap saat target tercapai tidak mengubah riwayat; KURANG mengurangi 1 (minimal 0, kunci hilang saat 0); RESET / Lanjut putaran / ganti dzikir tidak mengubah riwayat
+- Refresh → riwayat tetap; state lama tanpa `history` jadi `{}` tanpa error; lewat tengah malam lalu tap atau buka Riwayat → "Hari ini", streak, dan grafik ikut berganti hari
+- `npm run build` sukses
 
 CEK (pilihan nada alarm):
 - Bagian "Nada alarm" di SettingsPanel menampilkan radio Genta (label "Bawaan"), Lonceng, Embun; baris terpilih biru muda seperti daftar dzikir
