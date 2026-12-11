@@ -30,6 +30,7 @@ export default function Home() {
     addDzikir,
     removeDzikir,
     toggleSetting,
+    setAlarmTone,
   } = useTasbih();
   const feedback = useFeedback(settings);
   useWakeLock();
@@ -163,6 +164,8 @@ export default function Home() {
         open={settingsOpen}
         settings={settings}
         onToggle={toggleSetting}
+        onToneChange={setAlarmTone}
+        onPreview={feedback.preview}
         onClose={() => setSettingsOpen(false)}
       />
 

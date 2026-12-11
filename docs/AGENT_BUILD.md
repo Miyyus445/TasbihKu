@@ -13,7 +13,7 @@ Acuan fitur lengkap: `docs/PRD-TasbihKu.md`. File ini hanya mengatur CARA memban
 - Entitas data utama: Dzikir (nama, angka, target, putaran), Pengaturan (getar, suara)
 - Sumber data eksternal: tidak ada
 - Backend / database / login: TIDAK ADA di project ini
-- Fase yang dikerjakan SEKARANG: Fase 5
+- Fase yang dikerjakan SEKARANG: Fase 6 (pilihan nada alarm)
 
 ## 1. ATURAN KERAS
 1. Kerjakan hanya fase yang tertulis di "Fase yang dikerjakan SEKARANG". Jangan menyentuh fase lain.
@@ -81,10 +81,11 @@ type Dzikir = {
 type TasbihState = {
   activeDzikirId: string
   dzikirs: Dzikir[]
-  settings: { vibrate: boolean; sound: boolean }
+  settings: { vibrate: boolean; sound: boolean; alarmTone: 'genta' | 'lonceng' | 'embun' }
 }
 ```
 Disimpan di localStorage dengan satu key: `tasbih-state`.
+`settings.alarmTone` default `'genta'`. State lama tanpa `alarmTone` dibaca sebagai `'genta'` (bukan error).
 
 ## 5. ATURAN LOGIKA (dikunci)
 - Tap: count +1. Kalau `count === target` → status "selesai", tap tidak menambah angka.
@@ -97,6 +98,7 @@ Disimpan di localStorage dengan satu key: `tasbih-state`.
 - Custom target: bilangan bulat 1 sampai 9.999.
 - Dzikir bawaan (3: Subhanallah, Alhamdulillah, Allahu Akbar) tidak bisa dihapus. Dzikir custom bisa dihapus.
 - Nama dzikir custom: tidak boleh kosong, maksimal 40 karakter.
+- Nada alarm: `settings.alarmTone` (`'genta'` | `'lonceng'` | `'embun'`, default `'genta'`), dipakai saat alarm selesai putaran. Dipilih di bagian "Nada alarm" pada SettingsPanel, tersimpan di localStorage. Saat switch Suara mati, bagian nada alarm tidak bisa diklik. Nada yang dipilih juga dibunyikan saat tombol play barisnya ditekan.
 - Hapus dzikir custom wajib lewat ConfirmDialog.
 
 ## 6. CATATAN TEKNIS
@@ -194,9 +196,16 @@ CEK:
 Pilih satu per siklus:
 - Riwayat harian + streak
 - Dzikir pagi/petang / Al-Matsurat / doa harian (teks Arab dari manusia)
-- Pilihan nada alarm
+- Pilihan nada alarm ← sedang dikerjakan
 
-CEK: sesuai fitur yang dikerjakan, ditentukan bersama manusia sebelum mulai.
+CEK (pilihan nada alarm):
+- Bagian "Nada alarm" di SettingsPanel menampilkan radio Genta (label "Bawaan"), Lonceng, Embun; baris terpilih biru muda seperti daftar dzikir
+- Pilih Lonceng → refresh → tetap Lonceng; state lama tanpa `alarmTone` otomatis jadi Genta tanpa error
+- Tombol play di tiap baris membunyikan nada baris itu dan menghentikan nada yang sedang bunyi
+- Switch Suara mati → bagian nada alarm abu-abu dan tidak bisa diklik (termasuk tombol play)
+- Selesai putaran → alarm memakai nada yang dipilih
+- Offline: 3 file nada ikut ter-cache (sw.js precache)
+- `npm run build` sukses
 
 ## 8. FORMAT LAPORAN SETELAH SELESAI
 ```

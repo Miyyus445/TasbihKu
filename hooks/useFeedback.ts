@@ -1,11 +1,30 @@
 import { useCallback, useRef } from "react";
+import type { AlarmTone, TasbihState } from "@/types/tasbih";
 
-type FeedbackSettings = { vibrate: boolean; sound: boolean };
+const ALARM_URLS: Record<AlarmTone, string> = {
+  genta: "/sounds/alarm-genta.mp3",
+  lonceng: "/sounds/alarm-lonceng.mp3",
+  embun: "/sounds/alarm-embun.mp3",
+};
 
-const ALARM_URL = "/sounds/alarm.mp3";
-
-export default function useFeedback(settings: FeedbackSettings) {
+export default function useFeedback(settings: TasbihState["settings"]) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // hentikan nada yang sedang bunyi, lalu putar url baru
+  const playUrl = useCallback((url: string) => {
+    try {
+      const prev = audioRef.current;
+      if (prev) {
+        prev.pause();
+        prev.currentTime = 0;
+      }
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      void audio.play().catch(() => {});
+    } catch {
+      // audio tidak bisa dibuat → abaikan
+    }
+  }, []);
 
   const tap = useCallback(() => {
     if (!settings.vibrate) return;
@@ -18,15 +37,16 @@ export default function useFeedback(settings: FeedbackSettings) {
       navigator.vibrate([0, 300, 150, 300, 150, 700]); // pola panjang
     }
     if (!settings.sound) return;
-    try {
-      const audio = audioRef.current ?? new Audio(ALARM_URL);
-      audioRef.current = audio;
-      audio.currentTime = 0;
-      void audio.play().catch(() => {});
-    } catch {
-      // audio tidak bisa dibuat → abaikan
-    }
-  }, [settings.vibrate, settings.sound]);
+    playUrl(ALARM_URLS[settings.alarmTone]);
+  }, [settings.vibrate, settings.sound, settings.alarmTone, playUrl]);
 
-  return { tap, complete };
+  // pratinjau nada dari tombol play di SettingsPanel (dipicu tap user)
+  const preview = useCallback(
+    (tone: AlarmTone) => {
+      playUrl(ALARM_URLS[tone]);
+    },
+    [playUrl],
+  );
+
+  return { tap, complete, preview };
 }

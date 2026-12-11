@@ -7,8 +7,10 @@ export type Dzikir = {
   rounds: number;
 };
 
+export type AlarmTone = "genta" | "lonceng" | "embun";
+
 export type TasbihState = {
   activeDzikirId: string;
   dzikirs: Dzikir[];
-  settings: { vibrate: boolean; sound: boolean };
+  settings: { vibrate: boolean; sound: boolean; alarmTone: AlarmTone };
 };

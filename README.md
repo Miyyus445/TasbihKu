@@ -14,7 +14,7 @@ Tasbih digital berbasis web untuk menghitung dzikir. Tampilannya meniru tasbih c
 - **Selesai putaran**: counter berhenti otomatis, alarm bunyi, getar, lalu pilih "Lanjut putaran" atau "Reset"
 - **Ganti dzikir**: 3 dzikir bawaan (Subhanallah, Alhamdulillah, Allahu Akbar) dan dzikir buatan sendiri; progres tiap dzikir terpisah; menghapus dzikir meminta konfirmasi
 - **Simpan progres** di perangkat (localStorage): dzikir aktif, angka, target, putaran, pengaturan
-- **Pengaturan** getar dan suara
+- **Pengaturan** getar, suara, dan pilihan nada alarm (Genta, Lonceng, Embun)
 - **Layar tetap menyala** selama halaman dibuka (Screen Wake Lock)
 - **PWA**: bisa di-install ke layar utama dan tetap jalan offline
 

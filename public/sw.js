@@ -1,6 +1,6 @@
 /* Service worker TasbihKu. Ditulis tangan, tanpa library.
    shortcut: VERSION diisi manual saat rilis; naikkan angkanya supaya cache versi lama ikut terhapus. */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = "tasbihku-static-" + VERSION;
 const PAGE_CACHE = "tasbihku-pages-" + VERSION;
 const KEEP = [STATIC_CACHE, PAGE_CACHE];
@@ -11,7 +11,9 @@ const PRECACHE = [
   "/favicon.ico",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "/sounds/alarm.mp3",
+  "/sounds/alarm-genta.mp3",
+  "/sounds/alarm-lonceng.mp3",
+  "/sounds/alarm-embun.mp3",
 ];
 
 self.addEventListener("install", (event) => {

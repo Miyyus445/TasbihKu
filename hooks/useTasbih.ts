@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Dzikir, TasbihState } from "@/types/tasbih";
+import type { AlarmTone, Dzikir, TasbihState } from "@/types/tasbih";
 import { initialState, loadState, saveState } from "@/lib/storage";
 
 export default function useTasbih() {
@@ -94,11 +94,14 @@ export default function useTasbih() {
       };
     });
 
-  const toggleSetting = (key: keyof TasbihState["settings"]) =>
+  const toggleSetting = (key: "vibrate" | "sound") =>
     setState((s) => ({
       ...s,
       settings: { ...s.settings, [key]: !s.settings[key] },
     }));
+
+  const setAlarmTone = (alarmTone: AlarmTone) =>
+    setState((s) => ({ ...s, settings: { ...s.settings, alarmTone } }));
 
   return {
     name: dzikir.name,
@@ -118,5 +121,6 @@ export default function useTasbih() {
     addDzikir,
     removeDzikir,
     toggleSetting,
+    setAlarmTone,
   };
 }
