@@ -7,7 +7,7 @@ export function initialState(): TasbihState {
   return {
     activeDzikirId: DEFAULT_DZIKIRS[0].id,
     dzikirs: DEFAULT_DZIKIRS.map((d) => ({ ...d })),
-    settings: { vibrate: true, sound: true },
+    settings: { vibrate: true, sound: true, alarmTone: "genta" },
   };
 }
 
@@ -47,10 +47,16 @@ export function loadState(): TasbihState | null {
     ) {
       return null;
     }
+    // alarmTone tidak ada di state lama → pakai 'genta'
+    const tone = s.settings.alarmTone;
     return {
       activeDzikirId: s.activeDzikirId,
       dzikirs: s.dzikirs,
-      settings: { vibrate: s.settings.vibrate, sound: s.settings.sound },
+      settings: {
+        vibrate: s.settings.vibrate,
+        sound: s.settings.sound,
+        alarmTone: tone === "lonceng" || tone === "embun" ? tone : "genta",
+      },
     };
   } catch {
     return null;

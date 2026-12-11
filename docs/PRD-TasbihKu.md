@@ -37,7 +37,7 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 | F4 | Target | Pilihan 33 / 99 / 100 / ∞ / custom (bilangan bulat ≥ 1) |
 | F5 | Selesai putaran | Angka = target → counter berhenti, alarm bunyi + getar; muncul pilihan "Lanjut putaran" / "Reset". Lanjut: angka 0, putaran +1 |
 | F6 | Ganti dzikir | 3 dzikir bawaan (Subhanallah, Alhamdulillah, Allahu Akbar) + user bisa tambah dzikir sendiri (nama bebas, bisa dihapus); progres tiap dzikir tersimpan sendiri |
-| F7 | Getar / suara | Tiap tap memberi umpan balik; bisa di-on/off di pengaturan. Alarm selesai putaran memakai 1 bunyi bawaan (file audio statis di proyek) |
+| F7 | Getar / suara | Tiap tap memberi umpan balik; bisa di-on/off di pengaturan. Alarm selesai putaran memakai nada pilihan user (3 nada: Genta, Lonceng, Embun; file audio statis di proyek) |
 | F8 | Simpan progres | Tutup tab / refresh → dzikir, angka, target, putaran, dan pengaturan tetap |
 
 ### Should Have
@@ -52,7 +52,7 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 | F11 | Riwayat harian + streak | Ala Tapsle; total tap per hari |
 | F12 | Dzikir pagi/petang atau Al-Matsurat | Bukan prioritas |
 | F13 | Doa harian | Bukan prioritas |
-| F14 | Pilihan nada alarm | 2-3 nada, pilihan disimpan di perangkat |
+| F14 | Pilihan nada alarm | **Dikerjakan (Fase 6):** 3 nada — Genta (bawaan), Lonceng, Embun; pilihan disimpan di perangkat |
 
 ## 6. Aturan Khusus
 - Target ∞: tidak pernah berhenti, tidak ada alarm.
@@ -109,4 +109,4 @@ File alarm berupa file audio statis di folder proyek (`public/sounds`), bukan di
 ## 14. Keputusan (dulu pertanyaan terbuka)
 - Dzikir bawaan: 3 saja (Subhanallah, Alhamdulillah, Allahu Akbar).
 - Dzikir lain: user tambah sendiri, nama bebas.
-- Alarm: 1 bunyi bawaan di v1; pilihan nada ditunda ke Could Have (F14).
+- Alarm: 3 nada pilihan — Genta (bawaan), Lonceng, Embun; dipilih di Pengaturan dan disimpan di perangkat (F14 dikerjakan).
