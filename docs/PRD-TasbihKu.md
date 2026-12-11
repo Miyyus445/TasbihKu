@@ -49,7 +49,7 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 ### Could Have
 | ID | Fitur | Catatan |
 |----|-------|---------|
-| F11 | Riwayat harian + streak | Ala Tapsle; total tap per hari |
+| F11 | Riwayat harian + streak | **Dikerjakan (Fase 6):** total tap per hari + streak (hari aktif berturut-turut); riwayat dan streak disimpan/hitung di perangkat |
 | F12 | Dzikir pagi/petang atau Al-Matsurat | Bukan prioritas |
 | F13 | Doa harian | Bukan prioritas |
 | F14 | Pilihan nada alarm | **Dikerjakan (Fase 6):** 3 nada — Genta (bawaan), Lonceng, Embun; pilihan disimpan di perangkat |

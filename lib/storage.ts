@@ -8,6 +8,7 @@ export function initialState(): TasbihState {
     activeDzikirId: DEFAULT_DZIKIRS[0].id,
     dzikirs: DEFAULT_DZIKIRS.map((d) => ({ ...d })),
     settings: { vibrate: true, sound: true, alarmTone: "genta" },
+    history: {},
   };
 }
 
@@ -49,6 +50,20 @@ export function loadState(): TasbihState | null {
     }
     // alarmTone tidak ada di state lama → pakai 'genta'
     const tone = s.settings.alarmTone;
+    // history tidak ada di state lama → {}; buang kunci/nilai yang tidak valid
+    const history: Record<string, number> = {};
+    if (s.history && typeof s.history === "object" && !Array.isArray(s.history)) {
+      for (const [k, v] of Object.entries(s.history as Record<string, unknown>)) {
+        if (
+          /^\d{4}-\d{2}-\d{2}$/.test(k) &&
+          typeof v === "number" &&
+          Number.isFinite(v) &&
+          v > 0
+        ) {
+          history[k] = Math.floor(v);
+        }
+      }
+    }
     return {
       activeDzikirId: s.activeDzikirId,
       dzikirs: s.dzikirs,
@@ -57,6 +72,7 @@ export function loadState(): TasbihState | null {
         sound: s.settings.sound,
         alarmTone: tone === "lonceng" || tone === "embun" ? tone : "genta",
       },
+      history,
     };
   } catch {
     return null;

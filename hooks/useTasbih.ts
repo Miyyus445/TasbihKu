@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { AlarmTone, Dzikir, TasbihState } from "@/types/tasbih";
 import { initialState, loadState, saveState } from "@/lib/storage";
+import { kurangiTap, tambahTap, todayKey } from "@/lib/history";
 
 export default function useTasbih() {
   const [state, setState] = useState<TasbihState>(initialState);
@@ -38,16 +39,29 @@ export default function useTasbih() {
     setState((s) => {
       const active = s.dzikirs.find((d) => d.id === s.activeDzikirId);
       if (!active) return s;
-      if (active.target !== null && active.count >= active.target) return s;
+      if (active.target !== null && active.count >= active.target) return s; // tertahan: riwayat ikut tidak berubah
       return {
         ...s,
         dzikirs: s.dzikirs.map((d) =>
           d.id === s.activeDzikirId ? { ...d, count: d.count + 1 } : d,
         ),
+        history: tambahTap(s.history ?? {}, todayKey()),
       };
     });
 
-  const minus = () => patch({ count: Math.max(0, count - 1) });
+  // minus fungsional supaya riwayat hanya berkurang saat angka benar-benar berkurang
+  const minus = () =>
+    setState((s) => {
+      const active = s.dzikirs.find((d) => d.id === s.activeDzikirId);
+      if (!active || active.count === 0) return s;
+      return {
+        ...s,
+        dzikirs: s.dzikirs.map((d) =>
+          d.id === s.activeDzikirId ? { ...d, count: d.count - 1 } : d,
+        ),
+        history: kurangiTap(s.history ?? {}, todayKey()),
+      };
+    });
 
   const reset = () => patch({ count: 0 });
 
@@ -112,6 +126,7 @@ export default function useTasbih() {
     dzikirs: state.dzikirs,
     activeDzikirId: state.activeDzikirId,
     settings: state.settings,
+    history: state.history,
     tap,
     minus,
     reset,

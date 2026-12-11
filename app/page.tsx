@@ -7,6 +7,7 @@ import DzikirPicker from "@/components/DzikirPicker";
 import CompletePanel from "@/components/CompletePanel";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import SettingsPanel from "@/components/SettingsPanel";
+import HistorySheet from "@/components/HistorySheet";
 import useTasbih from "@/hooks/useTasbih";
 import useFeedback from "@/hooks/useFeedback";
 import useWakeLock from "@/hooks/useWakeLock";
@@ -21,6 +22,7 @@ export default function Home() {
     dzikirs,
     activeDzikirId,
     settings,
+    history,
     tap,
     minus,
     reset,
@@ -37,6 +39,7 @@ export default function Home() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   // SW hanya di production: `next dev` tidak boleh menyimpan aset ke cache.
   useEffect(() => {
@@ -111,8 +114,8 @@ export default function Home() {
         <TargetPicker target={target} onChange={changeTarget} />
       )}
 
-      <div className="mt-5 flex w-full max-w-[343px] gap-3">
-        <div className="flex h-[40px] flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
+      <div className="mt-5 grid w-full max-w-[343px] grid-cols-3 gap-3">
+        <div className="flex h-[40px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -130,8 +133,26 @@ export default function Home() {
         </div>
         <button
           type="button"
+          onClick={() => setHistoryOpen(true)}
+          className="flex h-[40px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="h-[15px] w-[15px] text-[#1557d6]"
+            aria-hidden="true"
+          >
+            <path d="M5 20v-6M12 20V5M19 20v-11" />
+          </svg>
+          Riwayat
+        </button>
+        <button
+          type="button"
           onClick={() => setSettingsOpen(true)}
-          className="flex h-[40px] flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
+          className="flex h-[40px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -167,6 +188,12 @@ export default function Home() {
         onToneChange={setAlarmTone}
         onPreview={feedback.preview}
         onClose={() => setSettingsOpen(false)}
+      />
+
+      <HistorySheet
+        open={historyOpen}
+        history={history}
+        onClose={() => setHistoryOpen(false)}
       />
 
       <ConfirmDialog
