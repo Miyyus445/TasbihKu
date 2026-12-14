@@ -1,0 +1,85 @@
+{
+  "sumber": "PLACEHOLDER — isi dzikir harian akan disediakan manusia lewat file ini",
+  "dzikir": [
+    {
+      "id": "contoh-1",
+      "judul": "JUDUL CONTOH 1",
+      "sesi": ["pagi"],
+      "arab": "TEKS ARAB CONTOH 1",
+      "latin": "LATIN CONTOH 1",
+      "arti": "ARTI CONTOH 1",
+      "ulang": 3,
+      "keterangan": "KETERANGAN CONTOH 1"
+    },
+    {
+      "id": "contoh-2",
+      "judul": "JUDUL CONTOH 2",
+      "sesi": ["pagi"],
+      "arab": "TEKS ARAB CONTOH 2",
+      "latin": "LATIN CONTOH 2",
+      "arti": "ARTI CONTOH 2",
+      "ulang": 1,
+      "keterangan": "KETERANGAN CONTOH 2"
+    },
+    {
+      "id": "contoh-3",
+      "judul": "JUDUL CONTOH 3",
+      "sesi": ["pagi"],
+      "arab": "TEKS ARAB CONTOH 3",
+      "latin": "LATIN CONTOH 3",
+      "arti": "ARTI CONTOH 3",
+      "ulang": 3,
+      "keterangan": "KETERANGAN CONTOH 3"
+    },
+    {
+      "id": "contoh-4",
+      "judul": "JUDUL CONTOH 4",
+      "sesi": ["pagi"],
+      "arab": "TEKS ARAB CONTOH 4",
+      "latin": "LATIN CONTOH 4",
+      "arti": "ARTI CONTOH 4",
+      "ulang": 1,
+      "keterangan": "KETERANGAN CONTOH 4"
+    },
+    {
+      "id": "contoh-5",
+      "judul": "JUDUL CONTOH 5",
+      "sesi": ["pagi"],
+      "arab": "TEKS ARAB CONTOH 5",
+      "latin": "LATIN CONTOH 5",
+      "arti": "ARTI CONTOH 5",
+      "ulang": 3,
+      "keterangan": "KETERANGAN CONTOH 5"
+    },
+    {
+      "id": "contoh-6",
+      "judul": "JUDUL CONTOH 6",
+      "sesi": ["pagi"],
+      "arab": "TEKS ARAB CONTOH 6",
+      "latin": "LATIN CONTOH 6",
+      "arti": "ARTI CONTOH 6",
+      "ulang": 3,
+      "keterangan": "KETERANGAN CONTOH 6"
+    },
+    {
+      "id": "contoh-7",
+      "judul": "JUDUL CONTOH 7",
+      "sesi": ["pagi"],
+      "arab": "TEKS ARAB CONTOH 7",
+      "latin": "LATIN CONTOH 7",
+      "arti": "ARTI CONTOH 7",
+      "ulang": 1,
+      "keterangan": "KETERANGAN CONTOH 7"
+    },
+    {
+      "id": "contoh-8",
+      "judul": "JUDUL CONTOH 8",
+      "sesi": ["pagi"],
+      "arab": "TEKS ARAB CONTOH 8",
+      "latin": "LATIN CONTOH 8",
+      "arti": "ARTI CONTOH 8",
+      "ulang": 3,
+      "keterangan": "KETERANGAN CONTOH 8"
+    }
+  ]
+}

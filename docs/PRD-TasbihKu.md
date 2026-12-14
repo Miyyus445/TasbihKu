@@ -50,8 +50,8 @@ Muslim yang dzikir harian lewat HP, sering sambil jalan, rebahan, atau tanpa mel
 | ID | Fitur | Catatan |
 |----|-------|---------|
 | F11 | Riwayat harian + streak | **Dikerjakan (Fase 6):** total tap per hari + streak (hari aktif berturut-turut); riwayat dan streak disimpan/hitung di perangkat |
-| F12 | Dzikir pagi/petang atau Al-Matsurat | Bukan prioritas |
-| F13 | Doa harian | Bukan prioritas |
+| F12 | Dzikir pagi/petang atau Al-Matsurat | **Dikerjakan (Fase 6):** daftar dzikir pagi/petang dari file JSON, tiap dzikir punya penghitung ulang sendiri (0 → `ulang`), progres harian tersimpan di perangkat. Akses lewat tombol "Dzikir" bar bawah → menu "Dzikir & Doa": Dzikir Pagi & Petang (aktif), Al-Ma'tsurat (segera) |
+| F13 | Doa harian | Tampil di menu "Dzikir & Doa" sebagai kartu "Doa Harian" berstatus **Segera** (nonaktif, isi menyusul) |
 | F14 | Pilihan nada alarm | **Dikerjakan (Fase 6):** 3 nada — Genta (bawaan), Lonceng, Embun; pilihan disimpan di perangkat |
 
 ## 6. Aturan Khusus

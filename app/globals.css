@@ -26,6 +26,10 @@ body {
     font-family: var(--font-commissioner), ui-sans-serif, sans-serif;
   }
 
+  .font-arabic {
+    font-family: var(--font-amiri), serif;
+  }
+
   .strap-glass {
     background: linear-gradient(
       180deg,

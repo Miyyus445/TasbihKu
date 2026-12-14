@@ -8,9 +8,15 @@ import CompletePanel from "@/components/CompletePanel";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import SettingsPanel from "@/components/SettingsPanel";
 import HistorySheet from "@/components/HistorySheet";
+import DzikirHarian from "@/components/DzikirHarian";
+import DzikirMenu from "@/components/DzikirMenu";
 import useTasbih from "@/hooks/useTasbih";
 import useFeedback from "@/hooks/useFeedback";
 import useWakeLock from "@/hooks/useWakeLock";
+import type { Sesi } from "@/types/tasbih";
+
+// sesi menurut jam lokal; hanya dipanggil setelah mount / dari handler
+const jamSesi = (): Sesi => (new Date().getHours() < 12 ? "pagi" : "petang");
 
 export default function Home() {
   const {
@@ -23,6 +29,7 @@ export default function Home() {
     activeDzikirId,
     settings,
     history,
+    harian,
     tap,
     minus,
     reset,
@@ -33,6 +40,8 @@ export default function Home() {
     removeDzikir,
     toggleSetting,
     setAlarmTone,
+    syncHarian,
+    tapDzikir,
   } = useTasbih();
   const feedback = useFeedback(settings);
   useWakeLock();
@@ -40,6 +49,9 @@ export default function Home() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [harianOpen, setHarianOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [tabHarian, setTabHarian] = useState<Sesi>("pagi");
 
   // SW hanya di production: `next dev` tidak boleh menyimpan aset ke cache.
   useEffect(() => {
@@ -47,6 +59,14 @@ export default function Home() {
     if (!("serviceWorker" in navigator)) return;
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
+
+  // membuka Dzikir Harian: jam dihitung ulang (bisa berganti selama app terbuka)
+  // dan progress hari kemarin dikosongkan; new Date() hanya dari handler ini
+  const bukaHarian = () => {
+    setTabHarian(jamSesi());
+    syncHarian();
+    setHarianOpen(true);
+  };
 
   const handleTap = () => {
     if (done) return; // selesai: tap tidak menambah angka
@@ -66,7 +86,7 @@ export default function Home() {
   };
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[420px] flex-col items-center px-4 pt-5 pb-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-[420px] flex-col items-center px-4 pt-4 pb-1">
       <h1 className="font-title text-[19px] font-extrabold tracking-[-0.02em] text-[#1557d6]">
         TasbihKu
       </h1>
@@ -74,7 +94,7 @@ export default function Home() {
       <button
         type="button"
         onClick={() => setPickerOpen(true)}
-        className="mt-5 flex h-[36px] w-[136px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
+        className="mt-2 flex h-[36px] w-[136px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
       >
         <span className="max-w-[117px] truncate text-[13px] font-semibold text-slate-800">
           {name}
@@ -114,8 +134,12 @@ export default function Home() {
         <TargetPicker target={target} onChange={changeTarget} />
       )}
 
-      <div className="mt-5 grid w-full max-w-[343px] grid-cols-3 gap-3">
-        <div className="flex h-[40px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]">
+      <div className="mt-2 grid w-full max-w-[343px] grid-cols-3 gap-3">
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          className="flex h-[40px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 shadow-[0_2px_6px_rgba(30,58,138,0.08)]"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -130,7 +154,7 @@ export default function Home() {
             <rect x="14" y="14" width="7" height="7" rx="1.5" />
           </svg>
           Dzikir
-        </div>
+        </button>
         <button
           type="button"
           onClick={() => setHistoryOpen(true)}
@@ -194,6 +218,25 @@ export default function Home() {
         open={historyOpen}
         history={history}
         onClose={() => setHistoryOpen(false)}
+      />
+
+      <DzikirMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onBukaHarian={bukaHarian}
+      />
+
+      <DzikirHarian
+        open={harianOpen}
+        tab={tabHarian}
+        harian={harian}
+        feedback={feedback}
+        onTabChange={setTabHarian}
+        onCount={tapDzikir}
+        onClose={() => {
+          setHarianOpen(false);
+          setMenuOpen(true); // back dari Dzikir Harian kembali ke menu Dzikir & Doa
+        }}
       />
 
       <ConfirmDialog

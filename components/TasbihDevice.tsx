@@ -20,7 +20,7 @@ export default function TasbihDevice({
   onReset,
 }: TasbihDeviceProps) {
   return (
-    <div className="relative mt-6 h-[460px] w-[270px]">
+    <div className="relative mt-4 h-[460px] w-[270px]">
       <div className="strap-glass absolute inset-y-0 left-1/2 w-[102px] -translate-x-1/2 rounded-[51px] shadow-[0_12px_36px_rgba(30,58,138,0.18)] backdrop-blur-xl">
         <span className="strap-hole absolute top-[18px] left-1/2 h-[22px] w-[22px] -translate-x-1/2 rounded-full" />
         <span className="strap-hole absolute top-[430px] left-1/2 h-[22px] w-[22px] -translate-x-1/2 rounded-full" />
