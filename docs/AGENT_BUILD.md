@@ -13,7 +13,7 @@ Acuan fitur lengkap: `docs/PRD-TasbihKu.md`. File ini hanya mengatur CARA memban
 - Entitas data utama: Dzikir (nama, angka, target, putaran), Pengaturan (getar, suara)
 - Sumber data eksternal: tidak ada
 - Backend / database / login: TIDAK ADA di project ini
-- Fase yang dikerjakan SEKARANG: Fase 6 (riwayat harian + streak)
+- Fase yang dikerjakan SEKARANG: Fase 6 (dzikir pagi & petang)
 
 ## 1. ATURAN KERAS
 1. Kerjakan hanya fase yang tertulis di "Fase yang dikerjakan SEKARANG". Jangan menyentuh fase lain.
@@ -31,7 +31,7 @@ Acuan fitur lengkap: `docs/PRD-TasbihKu.md`. File ini hanya mengatur CARA memban
 - Tailwind CSS
 - State: React hooks (tanpa library state tambahan)
 - Penyimpanan: localStorage
-- Font: Orbitron (angka LCD), Red Hat Display (judul), Commissioner (teks UI), lewat `next/font/google` (bawaan Next.js, bukan library tambahan)
+- Font: Orbitron (angka LCD), Red Hat Display (judul), Commissioner (teks UI), Amiri (teks Arab dzikir harian), lewat `next/font/google` (bawaan Next.js, bukan library tambahan)
 - Ikon: SVG inline buatan sendiri, tanpa library ikon
 - Package manager: npm
 - Deploy: Vercel
@@ -53,6 +53,8 @@ components/
   CompletePanel.tsx
   ConfirmDialog.tsx
   HistorySheet.tsx
+  DzikirHarian.tsx
+  DzikirMenu.tsx
 hooks/
   useTasbih.ts
   useFeedback.ts         (getar + suara)
@@ -61,6 +63,8 @@ lib/
   storage.ts
   dzikir-default.ts
   history.ts
+  dzikir-pagi-petang.json (isi dzikir dari manusia)
+  dzikir-harian.ts        (fungsi murni dzikir harian)
 types/
   tasbih.ts
 public/
@@ -85,11 +89,13 @@ type TasbihState = {
   dzikirs: Dzikir[]
   settings: { vibrate: boolean; sound: boolean; alarmTone: 'genta' | 'lonceng' | 'embun' }
   history: Record<string, number>
+  harian: { date: string; progress: Record<string, number> }
 }
 ```
 Disimpan di localStorage dengan satu key: `tasbih-state`.
 `settings.alarmTone` default `'genta'`. State lama tanpa `alarmTone` dibaca sebagai `'genta'` (bukan error).
 `history`: kunci = tanggal lokal format `"YYYY-MM-DD"` (dibuat dari getFullYear/getMonth/getDate, bukan `toISOString()` karena UTC), nilai = total tap hari itu. State lama tanpa `history` dibaca sebagai `{}` (bukan error).
+`harian`: `date` = kunci tanggal lokal `"YYYY-MM-DD"` (sama seperti `history`, dibuat dari getFullYear/getMonth/getDate, bukan `toISOString()`); `progress` = kunci `"{sesi}:{id}"` (mis. `pagi:contoh-1`), nilai = jumlah dzikir yang sudah terbaca hari itu. Default `{ date: "", progress: {} }`. State lama tanpa `harian` dibaca sebagai `{ date: "", progress: {} }` (bukan error).
 
 ## 5. ATURAN LOGIKA (dikunci)
 - Tap: count +1. Kalau `count === target` → status "selesai", tap tidak menambah angka.
@@ -107,6 +113,14 @@ Disimpan di localStorage dengan satu key: `tasbih-state`.
 - Riwayat harian: `history[tanggal lokal]` +1 hanya pada tap yang benar-benar menambah angka (tap yang tertahan karena target tercapai tidak dihitung); KURANG −1 hanya pada kurang yang benar-benar mengurangi angka (minimal 0; kalau jadi 0 kuncinya dihapus). RESET, "Lanjut putaran", dan ganti dzikir tidak mengubah riwayat.
 - Hari "aktif" = total hari itu lebih dari 0. Streak sekarang = jumlah hari aktif berturut-turut yang berakhir hari ini; kalau hari ini belum aktif tapi kemarin aktif, hitung dari kemarin (belum putus); selain itu 0. Streak terpanjang = rangkaian hari aktif berturut-turut terpanjang di seluruh riwayat. Keduanya dihitung dari `history`, tidak disimpan terpisah.
 - Tanggal dihitung ulang saat tap dan saat HistorySheet dibuka (hari berganti saat app terbuka).
+- Dzikir harian (pagi & petang): isi dari `lib/dzikir-pagi-petang.json` (`{ sumber, dzikir: [{ id, judul, sesi, arab, latin, arti, ulang, keterangan }] }`). Jangan pernah menulis teks Arab/latin/arti dari ingatan; data awal dibiarkan kosong (`{"sumber":"","dzikir":[]}`) sampai isi dari sumber tepercaya tersedia.
+- Tap tombol hitung pada kartu: progress +1 sampai sama dengan `ulang`; sesudah itu kartu berstatus selesai dan tap tidak menambah.
+- Keadaan kartu: belum mulai (0), berjalan (1 sampai `ulang`-1), selesai (sama dengan `ulang`).
+- Baris progres: "X dari N selesai" + persentase, N = jumlah dzikir di sesi aktif. Kalau semua selesai → banner "Dzikir {pagi/petang} selesai".
+- Sesi tanpa dzikir menampilkan kondisi kosong.
+- `harian.date` wajib kunci tanggal lokal (getFullYear/getMonth/getDate), bukan `toISOString()`. Kalau berbeda dengan hari ini, `progress` dikosongkan otomatis saat app dibuka dan saat halaman Dzikir Harian dibuka.
+- Tab default Dzikir Harian: jam lokal sebelum 12.00 = Pagi, selain itu Petang. Tanggal dan jam hanya dihitung setelah mount / saat halaman dibuka (dampak `new Date()` saat render = build prerender gagal).
+- Getar dzikir harian: pakai fungsi getar di `useFeedback` (tiap tap; getar lebih panjang saat satu dzikir selesai). Alarm tidak diputar.
 
 ## 6. CATATAN TEKNIS
 - localStorage hanya boleh diakses di client component. Baca setelah mount supaya tidak error hydration.
@@ -201,9 +215,22 @@ CEK:
 
 ### Fase 6: Opsional (hanya kalau diminta manusia)
 Pilih satu per siklus:
-- Riwayat harian + streak ← sedang dikerjakan
-- Dzikir pagi/petang / Al-Matsurat / doa harian (teks Arab dari manusia)
+- Riwayat harian + streak ← selesai (sudah lolos CEK)
+- Dzikir pagi/petang / Al-Matsurat / doa harian (teks Arab dari manusia) ← sedang dikerjakan
 - Pilihan nada alarm ← selesai (sudah lolos CEK)
+
+CEK (dzikir pagi & petang):
+- Data awal `lib/dzikir-pagi-petang.json` kosong: `{ "sumber": "", "dzikir": [] }`; isi dzikir hanya ditambahkan manusia dari sumber tepercaya
+- Tombol "Dzikir" di bar bawah membuka overlay menu "Dzikir & Doa" (bukan route baru, gambar L): kartu "Dzikir Pagi & Petang" aktif membuka overlay Dzikir Harian bila ada minimal satu dzikir di data, dan bila data kosong kartu itu abu-abu berlabel "Segera" serta tidak bisa diklik (sama dengan kartu "Al-Ma'tsurat" dan "Doa Harian" yang selalu abu-abu "Segera"); back Dzikir Harian → menu, back menu → layar utama; chip "Subhanallah ˅" tetap membuka pemilih dzikir
+- Layar utama tanpa kartu tipis: jarak antar blok dirapikan supaya muat di 375x667 tanpa scroll, judul "TasbihKu" terlihat penuh, dan bar bawah (Dzikir/Riwayat/Pengaturan) selalu terlihat
+- Overlay: header panah kembali + judul "Dzikir Harian", tab Pagi/Petang (default sesuai jam: <12.00 = Pagi), baris progres, daftar kartu sesuai gambar I
+- Setelah ada isi dzikir, tiap dzikir di sesi tampil sebagai kartu; tap tombol hitung naik +1 sampai "ulang" lalu kartu "Selesai" dan tap tidak menambah; keadaan 0 = "Belum mulai", 1..ulang-1 = "Berjalan", = ulang = "Selesai"
+- Baris progres "X dari N selesai" + persentase (N = jumlah dzikir sesi aktif); semua selesai → banner "Dzikir pagi selesai" (gambar J)
+- Sesi tanpa dzikir (data awal kosong = kedua tab) → kondisi kosong "Belum ada dzikir di sesi ini" (gambar K)
+- Refresh → progres harian tetap; lewat tengah malam lalu buka app / buka Dzikir Harian → progress dikosongkan otomatis; state lama tanpa `harian` jadi `{ date: "", progress: {} }` tanpa error
+- Getar aktif → getar tiap tap dan getar lebih panjang saat satu dzikir selesai; alarm tidak diputar; getar mati → tidak ada getar
+- Teks Arab memakai font Amiri dengan `dir="rtl"` dan `lang="ar"`; isi dzikir hanya dari `lib/dzikir-pagi-petang.json`, tidak boleh ditulis dari ingatan
+- `npm run build` sukses
 
 CEK (riwayat harian + streak):
 - Bar bawah di layar utama berisi 3 tombol sama lebar: Dzikir, Riwayat (ikon grafik batang SVG inline), Pengaturan; tombol Riwayat membuka HistorySheet

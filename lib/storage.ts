@@ -1,4 +1,4 @@
-import type { Dzikir, TasbihState } from "@/types/tasbih";
+import type { Dzikir, HarianState, TasbihState } from "@/types/tasbih";
 import { DEFAULT_DZIKIRS } from "./dzikir-default";
 
 const KEY = "tasbih-state";
@@ -9,6 +9,7 @@ export function initialState(): TasbihState {
     dzikirs: DEFAULT_DZIKIRS.map((d) => ({ ...d })),
     settings: { vibrate: true, sound: true, alarmTone: "genta" },
     history: {},
+    harian: { date: "", progress: {} },
   };
 }
 
@@ -64,6 +65,29 @@ export function loadState(): TasbihState | null {
         }
       }
     }
+    // harian tidak ada di state lama → { date: "", progress: {} }; buang kunci/nilai tidak valid
+    let harian: HarianState = { date: "", progress: {} };
+    if (s.harian && typeof s.harian === "object" && !Array.isArray(s.harian)) {
+      const h = s.harian as Partial<HarianState>;
+      const progress: Record<string, number> = {};
+      if (
+        h.progress &&
+        typeof h.progress === "object" &&
+        !Array.isArray(h.progress)
+      ) {
+        for (const [k, v] of Object.entries(h.progress)) {
+          if (
+            /^(pagi|petang):[\w-]+$/.test(k) &&
+            typeof v === "number" &&
+            Number.isFinite(v) &&
+            v > 0
+          ) {
+            progress[k] = Math.floor(v);
+          }
+        }
+      }
+      harian = { date: typeof h.date === "string" ? h.date : "", progress };
+    }
     return {
       activeDzikirId: s.activeDzikirId,
       dzikirs: s.dzikirs,
@@ -73,6 +97,7 @@ export function loadState(): TasbihState | null {
         alarmTone: tone === "lonceng" || tone === "embun" ? tone : "genta",
       },
       history,
+      harian,
     };
   } catch {
     return null;

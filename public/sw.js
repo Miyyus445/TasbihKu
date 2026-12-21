@@ -1,6 +1,6 @@
 /* Service worker TasbihKu. Ditulis tangan, tanpa library.
    shortcut: VERSION diisi manual saat rilis; naikkan angkanya supaya cache versi lama ikut terhapus. */
-const VERSION = "v2";
+const VERSION = "v4";
 const STATIC_CACHE = "tasbihku-static-" + VERSION;
 const PAGE_CACHE = "tasbihku-pages-" + VERSION;
 const KEEP = [STATIC_CACHE, PAGE_CACHE];

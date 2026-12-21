@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
-import type { AlarmTone, Dzikir, TasbihState } from "@/types/tasbih";
+import { useCallback, useEffect, useState } from "react";
+import type { AlarmTone, Dzikir, Sesi, TasbihState } from "@/types/tasbih";
 import { initialState, loadState, saveState } from "@/lib/storage";
 import { kurangiTap, tambahTap, todayKey } from "@/lib/history";
+import { kunciHarian, samakanTanggal } from "@/lib/dzikir-harian";
 
 export default function useTasbih() {
   const [state, setState] = useState<TasbihState>(initialState);
@@ -11,7 +12,11 @@ export default function useTasbih() {
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const saved = loadState();
-    if (saved) setState(saved);
+    // buka app: progress dzikir harian hari lain ikut dikosongkan
+    if (saved) {
+      const harian = samakanTanggal(saved.harian, todayKey());
+      setState(harian === saved.harian ? saved : { ...saved, harian });
+    }
     setHydrated(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -117,6 +122,31 @@ export default function useTasbih() {
   const setAlarmTone = (alarmTone: AlarmTone) =>
     setState((s) => ({ ...s, settings: { ...s.settings, alarmTone } }));
 
+  // dipanggil saat halaman Dzikir Harian dibuka: tanggal berganti → progress kosong
+  const syncHarian = useCallback(() => {
+    setState((s) => {
+      const harian = samakanTanggal(s.harian, todayKey());
+      return harian === s.harian ? s : { ...s, harian };
+    });
+  }, []);
+
+  // tap kartu dzikir harian: +1 sampai ulang, sesudahnya tidak menambah
+  const tapDzikir = (sesi: Sesi, id: string, ulang: number) =>
+    setState((s) => {
+      const today = todayKey();
+      const harian = samakanTanggal(s.harian, today);
+      const kunci = kunciHarian(sesi, id);
+      const nilai = harian.progress[kunci] ?? 0;
+      if (nilai >= ulang) return s;
+      return {
+        ...s,
+        harian: {
+          date: today,
+          progress: { ...harian.progress, [kunci]: nilai + 1 },
+        },
+      };
+    });
+
   return {
     name: dzikir.name,
     count,
@@ -127,6 +157,7 @@ export default function useTasbih() {
     activeDzikirId: state.activeDzikirId,
     settings: state.settings,
     history: state.history,
+    harian: state.harian,
     tap,
     minus,
     reset,
@@ -137,5 +168,7 @@ export default function useTasbih() {
     removeDzikir,
     toggleSetting,
     setAlarmTone,
+    syncHarian,
+    tapDzikir,
   };
 }

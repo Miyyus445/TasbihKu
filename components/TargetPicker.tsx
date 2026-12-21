@@ -45,7 +45,7 @@ export default function TargetPicker({ target, onChange }: TargetPickerProps) {
 
   return (
     <>
-      <div className="mt-9 flex w-full max-w-[343px] items-center justify-between gap-1.5">
+      <div className="mt-3 flex w-full max-w-[343px] items-center justify-between gap-1.5">
         {PRESETS.map((preset) => (
           <button
             key={preset.label}

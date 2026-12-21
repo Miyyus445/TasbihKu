@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Red_Hat_Display, Commissioner } from "next/font/google";
+import { Orbitron, Red_Hat_Display, Commissioner, Amiri } from "next/font/google";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -18,6 +18,13 @@ const commissioner = Commissioner({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-commissioner",
+});
+
+const amiri = Amiri({
+  weight: "400",
+  subsets: ["arabic", "latin"],
+  display: "swap",
+  variable: "--font-amiri",
 });
 
 export const metadata: Metadata = {
@@ -39,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${orbitron.variable} ${redHatDisplay.variable} ${commissioner.variable}`}
+      className={`${orbitron.variable} ${redHatDisplay.variable} ${commissioner.variable} ${amiri.variable}`}
     >
       <body className="font-ui antialiased">{children}</body>
     </html>

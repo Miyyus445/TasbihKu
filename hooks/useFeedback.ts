@@ -31,14 +31,19 @@ export default function useFeedback(settings: TasbihState["settings"]) {
     if ("vibrate" in navigator) navigator.vibrate(10);
   }, [settings.vibrate]);
 
+  // getar pola panjang; tanpa alarm (dipakai dzikir harian yang selesai satu per satu)
+  const vibrateLong = useCallback(() => {
+    if (settings.vibrate && "vibrate" in navigator) {
+      navigator.vibrate([0, 300, 150, 300, 150, 700]);
+    }
+  }, [settings.vibrate]);
+
   // dipanggil dari handler tap user supaya audio boleh diputar browser
   const complete = useCallback(() => {
-    if (settings.vibrate && "vibrate" in navigator) {
-      navigator.vibrate([0, 300, 150, 300, 150, 700]); // pola panjang
-    }
+    vibrateLong();
     if (!settings.sound) return;
     playUrl(ALARM_URLS[settings.alarmTone]);
-  }, [settings.vibrate, settings.sound, settings.alarmTone, playUrl]);
+  }, [vibrateLong, settings.sound, settings.alarmTone, playUrl]);
 
   // pratinjau nada dari tombol play di SettingsPanel (dipicu tap user)
   const preview = useCallback(
@@ -48,5 +53,5 @@ export default function useFeedback(settings: TasbihState["settings"]) {
     [playUrl],
   );
 
-  return { tap, complete, preview };
+  return { tap, complete, vibrateLong, preview };
 }
