@@ -1,3 +1,8 @@
+import { DAFTAR_DZIKIR } from "@/lib/dzikir-harian";
+
+// kartu pertama aktif hanya bila isi dzikir sudah tersedia di data
+const ADA_ISI = DAFTAR_DZIKIR.length > 0;
+
 type DzikirMenuProps = {
   open: boolean;
   onClose: () => void;
@@ -148,7 +153,8 @@ export default function DzikirMenu({
           <Kartu
             judul="Dzikir Pagi & Petang"
             deskripsi="Bacaan harian dengan penghitung."
-            onClick={onBukaHarian}
+            segera={!ADA_ISI}
+            onClick={ADA_ISI ? onBukaHarian : undefined}
           />
           <Kartu
             judul="Al-Ma'tsurat"
